@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Lab Bench to Boardroom - Dr. Eden Padayachee, PhD</title>
+    <style>
+        /* Import Professional Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a202c;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(15, 30, 60, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #60a5fa, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #60a5fa, #3b82f6);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f1e3c 0%, #1e3a8a 50%, #3b82f6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="none" stroke="%2360a5fa" stroke-width="1" opacity="0.3"><circle cx="200" cy="150" r="3" fill="%2360a5fa" filter="url(%23glow)"><animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/></circle><circle cx="400" cy="200" r="2" fill="%233b82f6" filter="url(%23glow)"><animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/></circle><circle cx="600" cy="120" r="4" fill="%2360a5fa" filter="url(%23glow)"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="2.5s" repeatCount="indefinite"/></circle><circle cx="800" cy="180" r="3" fill="%231d4ed8" filter="url(%23glow)"><animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="1000" cy="140" r="2" fill="%2360a5fa" filter="url(%23glow)"><animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.2s" repeatCount="indefinite"/></circle><path d="M200,150 Q300,100 400,200" stroke-dasharray="5,5"><animate attributeName="stroke-dashoffset" values="0;-20" dur="4s" repeatCount="indefinite"/></path><path d="M400,200 Q500,120 600,120" stroke-dasharray="3,7"><animate attributeName="stroke-dashoffset" values="0;-15" dur="3s" repeatCount="indefinite"/></path><path d="M600,120 Q700,80 800,180" stroke-dasharray="4,6"><animate attributeName="stroke-dashoffset" values="0;-18" dur="3.5s" repeatCount="indefinite"/></path><path d="M800,180 Q900,140 1000,140" stroke-dasharray="2,8"><animate attributeName="stroke-dashoffset" values="0;-12" dur="2.8s" repeatCount="indefinite"/></path></g></svg>') no-repeat center;
+            background-size: cover;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff, #e0e7ff, #c7d2fe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleShine 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleShine {
+            0% { opacity: 0.9; }
+            100% { opacity: 1; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #93c5fd;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            color: #fbbf24;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #e5e7eb;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-primary {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8, #1e40af);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.6);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .cta-primary:hover::before {
+            left: 100%;
+        }
+
+        .cta-secondary {
+            padding: 18px 40px;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            border: 2px solid #60a5fa;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .cta-secondary:hover {
+            background: #60a5fa;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(96, 165, 250, 0.4);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .book-showcase {
+            width: 350px;
+            height: 450px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .book-cover-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .book-showcase::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .book-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .book-subtitle {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .book-author {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: auto;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .scientist-icon {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            margin: 0 auto;
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scientist-icon::before {
+            content: '🧠';
+            font-size: 6rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #1e40af;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .credentials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .credential-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .credential-item h4 {
+            color: #1e40af;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Book Features Section */
+        .features-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fbbf24;
+        }
+
+        /* Purchase Section */
+        .purchase-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8fafc, #e0e7ff);
+            text-align: center;
+        }
+
+        .purchase-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #1e40af;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.featured {
+            border-color: #3b82f6;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #3b82f6;
+            color: white;
+            padding: 5px 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin: 1rem 0;
+        }
+
+        .buy-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+        }
+
+        .buy-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f1e3c;
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 0.5rem;
+            color: #cbd5e1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">Dr. Eden Padayachee</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#book">The Book</a></li>
+                <li><a href="#purchase">Get Your Copy</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-subtitle">Available September 1st, 2025</div>
+                    <h1>From Lab Bench to Boardroom</h1>
+                    <div class="hero-tagline">"Your Scientific Mind is Your Superpower — Let's Evolve It."</div>
+                    <p class="hero-description">
+                        Discover the neuroscience of leadership and learn how to leverage your scientific training 
+                        to become an influential leader. This groundbreaking book bridges the gap between 
+                        technical expertise and executive presence.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="#purchase" class="cta-primary">Pre-Order Now</a>
+                        <a href="#about" class="cta-secondary">Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="book-showcase">
+                        <img src="eden-book-cover.jpg" 
+                             alt="From Lab Bench to Boardroom Book Cover" 
+                             class="book-cover-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content fade-in">
+                <div class="about-image">
+                    <div class="scientist-icon"></div>
+                </div>
+                <div class="about-text">
+                    <h2>Meet Dr. Eden Padayachee</h2>
+                    <p>
+                        Dr. Eden Padayachee combines cutting-edge neuroscience research with practical leadership 
+                        experience to help scientists unlock their leadership potential. With a PhD in neuroscience 
+                        and years of experience transitioning from lab work to executive roles, Dr. Padayachee 
+                        understands the unique challenges scientists face when moving into leadership positions.
+                    </p>
+                    <p>
+                        This book represents the culmination of extensive research into how the scientific mind 
+                        can be rewired for leadership success, drawing from cognitive neuroscience, behavioral 
+                        psychology, and real-world case studies from successful scientist-leaders.
+                    </p>
+                    <div class="credentials">
+                        <div class="credential-item">
+                            <h4>PhD Neuroscience</h4>
+                            <p>Advanced research expertise</p>
+                        </div>
+                        <div class="credential-item">
+                            <h4>Leadership Experience</h4>
+                            <p>Lab to boardroom transition</p>
+                        </div>
+                        <div class="credential-item">
+                            <h4>Published Research</h4>
+                            <p>Evidence-based approaches</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="book" class="features-section">
+        <div class="container">
+            <h2 style="text-align: center; font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 1rem;">What You'll Discover</h2>
+            <p style="text-align: center; font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto;">
+                Transform your scientific expertise into leadership excellence with these evidence-based strategies
+            </p>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Neural Leadership Patterns</h3>
+                    <p>Understand how your brain processes leadership challenges and learn to optimize your neural pathways for decision-making.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📊</div>
+                    <h3>Data-Driven Communication</h3>
+                    <p>Translate complex scientific concepts into compelling narratives that influence stakeholders and drive results.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Strategic Thinking</h3>
+                    <p>Apply scientific methodology to strategic planning and create systematic approaches to organizational challenges.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Innovation Leadership</h3>
+                    <p>Lead breakthrough innovations by combining scientific rigor with entrepreneurial thinking and team dynamics.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Team Dynamics</h3>
+                    <p>Build high-performing teams using insights from cognitive psychology and group behavior research.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Executive Presence</h3>
+                    <p>Develop the confidence and gravitas needed to command respect in boardrooms and executive meetings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="purchase" class="purchase-section">
+        <div class="container">
+            <h2>Rewire Your Leadership Potential</h2>
+            <p style="font-size: 1.2rem; color: #4b5563; max-width: 600px; margin: 0 auto;">
+                Choose your format and start your transformation from scientist to leader today
+            </p>
+            <div class="pricing-grid">
+                <div class="pricing-card fade-in">
+                    <h3>Digital Edition</h3>
+                    <div class="price">R299</div>
+                    <ul style="list-style: none; padding: 0; margin: 1.5rem 0;">
+                        <li>✓ Instant download</li>
+                        <li>✓ PDF & eBook formats</li>
+                        <li>✓ Searchable content</li>
+                        <li>✓ Bonus leadership assessment</li>
+                    </ul>
+                    <button class="buy-button" onclick="purchaseBook('ebook')">Pre-Order eBook</button>
+                </div>
+                <div class="pricing-card featured fade-in">
+                    <h3>Paperback Edition</h3>
+                    <div class="price">R449</div>
+                    <ul style="list-style: none; padding: 0; margin: 1.5rem 0;">
+                        <li>✓ Premium paperback</li>
+                        <li>✓ High-quality print</li>
+                        <li>✓ Perfect for note-taking</li>
+                        <li>✓ Free shipping in SA</li>
+                    </ul>
+                    <button class="buy-button" onclick="purchaseBook('paperback')">Pre-Order Paperback</button>
+                </div>
+                <div class="pricing-card fade-in">
+                    <h3>Complete Bundle</h3>
+                    <div class="price">R599</div>
+                    <ul style="list-style: none; padding: 0; margin: 1.5rem 0;">
+                        <li>✓ Both digital & paperback</li>
+                        <li>✓ Save R149</li>
+                        <li>✓ Exclusive bonus content</li>
+                        <li>✓ Leadership toolkit</li>
+                    </ul>
+                    <button class="buy-button" onclick="purchaseBook('bundle')">Pre-Order Bundle</button>
+                </div>
+            </div>
+            <p style="margin-top: 2rem; color: #6b7280; font-size: 0.9rem;">
+                Secure payment via PayFast • All orders ship after September 1st, 2025
+            </p>
+        </div>
+    </section>
+
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Dr. Eden</h3>
+                    <ul class="contact-info">
+                        <li>📱 +27 60 788 3829</li>
+                        <li>📧 Contact for speaking engagements</li>
+                        <li>🎓 Available for corporate training</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>About the Book</h3>
+                    <p style="color: #cbd5e1;">
+                        "From Lab Bench to Boardroom" combines neuroscience research with practical 
+                        leadership strategies for scientists transitioning to executive roles.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Release Information</h3>
+                    <ul class="contact-info">
+                        <li>📅 Available September 1st, 2025</li>
+                        <li>📚 Digital & Physical formats</li>
+                        <li>🚚 Worldwide shipping available</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #374151; margin-top: 2rem; padding-top: 2rem; color: #9ca3af;">
+                <p>&copy; 2025 Dr. Eden Padayachee. All rights reserved. | Website designed for scientific leadership excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(15, 30, 60, 0.98)';
+                header.style.backdropFilter = 'blur(15px)';
+            } else {
+                header.style.background = 'rgba(15, 30, 60, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            }
+        });
+
+        // Purchase functionality (placeholder for PayFast integration)
+        function purchaseBook(type) {
+            // This will be replaced with actual PayFast integration
+            const prices = {
+                'ebook': 299,
+                'paperback': 449,
+                'bundle': 599
+            };
+            
+            const productNames = {
+                'ebook': 'From Lab Bench to Boardroom - Digital Edition',
+                'paperback': 'From Lab Bench to Boardroom - Paperback',
+                'bundle': 'From Lab Bench to Boardroom - Complete Bundle'
+            };
+
+            // Temporary alert - will be replaced with PayFast form
+            alert(`Redirecting to secure payment for ${productNames[type]} - R${prices[type]}\n\nThis will integrate with PayFast payment gateway.`);
+            
+            // Here we'll add the actual PayFast integration
+            // For now, scroll to contact section
+            document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Add some dynamic effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate the hero book showcase
+            const bookShowcase = document.querySelector('.book-showcase');
+            if (bookShowcase) {
+                bookShowcase.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05) rotateY(-5deg)';
+                });
+                
+                bookShowcase.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1) rotateY(0deg)';
+                });
+            }
+
+            // Add parallax effect to hero background
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const hero = document.querySelector('.hero');
+                if (hero) {
+                    hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                }
+            });
+        });
+
+        // Email collection functionality (for post-purchase)
+        function collectEmail(email) {
+            // This function will be called from the thank-you page after purchase
+            console.log('Collecting email for newsletter:', email);
+            // Here we'll integrate with email service (MailChimp, ConvertKit, etc.)
+        }
+
+        // Form validation for future email signup
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+    </script>
+</body>
+</html>
